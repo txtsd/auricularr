@@ -50,6 +50,7 @@ environment:
       whisparr-eros,
       whisparr-eros-develop,
       whisparr-nightly-bin,
+      servo-nightly-bin,
     ]
   GPG_TTY: /dev/pts/0
 
@@ -181,6 +182,10 @@ tasks:
 
               stump)
                 grep -Gm1 'Stump HTTP server starting on' <(sudo journalctl -xeu "${service_name}" --follow)
+                ;;
+
+              servo)
+                grep -Gm1 'Version: Servo .*' <(servoshell --version)
                 ;;
 
               *)
