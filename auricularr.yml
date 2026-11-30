@@ -209,7 +209,14 @@ tasks:
             git commit --status -S -m "upgpkg: ${pkgname} ${pkgver}-${pkgrel}"
             git push
 
-            sudo systemctl stop "${service_name}"
+            case ${service_name} in
+              servo)
+              ;;
+
+              *)
+              sudo systemctl stop "${service_name}"
+              ;;
+            esac
             yay -R "${pkgname}" --noconfirm
             (yay -R "${pkgname}-debug" --noconfirm) && true
 
