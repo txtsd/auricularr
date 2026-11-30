@@ -132,13 +132,21 @@ tasks:
             *)
             (pkgctl build) && true
             exit_code_2=$?
+            ;;
           esac
 
           if [ ${exit_code_2} == 0 ]; then
             yay -U "${repo}"-*.pkg.tar.zst --noconfirm
 
-            sudo systemctl start "${service_name}"
-            sleep 30
+            case ${service_name} in
+              servo)
+              ;;
+
+              *)
+              sudo systemctl start "${service_name}"
+              sleep 30
+              ;;
+            esac
 
             case ${service_name} in
               autobrr)
